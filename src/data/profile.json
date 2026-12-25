@@ -1,0 +1,86 @@
+{
+  "name": "Oussama Ech-charef",
+  "role": "Full-Stack Web Developer",
+  "location": "Tangier, Morocco",
+  "avatarPath": "images/oussama_avatar.webp",
+  "typingPhrases": ["I build web and mobile apps with Laravel, React and Kotlin"],
+  "education": "Studies at SoliCode: web development in year 1, currently mobile development in year 2.",
+  "technologies": [
+    "Laravel",
+    "PHP",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Alpine.js",
+    "Tailwind CSS",
+    "MySQL",
+    "Kotlin",
+    "WordPress",
+    "Git"
+  ],
+  "services": [
+    "full-stack development",
+    "websites and web apps",
+    "frontend",
+    "backend",
+    "UI/UX",
+    "mobile apps",
+    "WordPress"
+  ],
+  "workContacts": ["email", "whatsapp", "linkedin"],
+  "socialLinks": [
+    {
+      "id": "whatsapp",
+      "label": "WhatsApp",
+      "href": "https://wa.me/212678831471",
+      "icon": "whatsapp",
+      "external": true
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "href": "https://x.com/oussamaEcharef",
+      "icon": "x",
+      "external": true
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "href": "mailto:oussamacharef71@gmail.com",
+      "icon": "email",
+      "external": false
+    }
+  ],
+  "actionLinks": [
+    {
+      "id": "portfolio",
+      "label": "PORTFOLIO",
+      "href": "https://portfolio-v1-five-pi.vercel.app/",
+      "icon": "portfolio",
+      "external": true
+    },
+    {
+      "id": "github",
+      "label": "GITHUB",
+      "href": "https://github.com/Oussama-Ech-charef",
+      "icon": "github",
+      "external": true
+    },
+    {
+      "id": "linkedin",
+      "label": "LINKEDIN",
+      "href": "https://linkedin.com/in/oussamaech-charef",
+      "icon": "linkedin",
+      "external": true
+    },
+    {
+      "id": "mastodon",
+      "label": "MASTODON",
+      "href": "https://mastodon.social/@OussamaEchcharef",
+      "icon": "mastodon",
+      "external": true
+    }
+  ]
+}

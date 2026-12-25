@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+!.env.pages
+
+.vercel/
+node_modules/
+dist/
+.playwright-mcp/

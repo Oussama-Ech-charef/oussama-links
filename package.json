@@ -1,0 +1,28 @@
+{
+  "name": "digital-architect-linktree",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "dev:api": "vercel dev --listen 3001",
+    "build": "vite build --base / --outDir dist/vercel",
+    "build:pages": "vite build --mode pages --base /digital-architect-linktree/ --outDir dist/pages",
+    "preview": "vite preview --host 127.0.0.1 --outDir dist/vercel",
+    "preview:pages": "vite preview --host 127.0.0.1 --outDir dist/pages",
+    "test": "node --test tests/*.test.*"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-breaks": "^4.0.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.0.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.1"
+  }
+}
