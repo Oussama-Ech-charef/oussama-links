@@ -226,15 +226,13 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Glitch accent on name */
+/* Clean terminal heading (replaces heavy cyan/red glitch shadow) */
 .name {
   font-family: var(--font-display);
   color: var(--text-white);
   text-transform: uppercase;
-  letter-spacing: -0.04em;
-  text-shadow:
-    -2px 0 rgba(0, 255, 255, 0.55),
-    2px 0 rgba(255, 0, 0, 0.55);
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 18px rgba(var(--accent-rgb), 0.3);
 }
 
 .role-tag {
