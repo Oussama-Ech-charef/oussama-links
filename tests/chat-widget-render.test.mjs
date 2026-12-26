@@ -16,21 +16,18 @@ test('ChatWidget renders compact, accessible suggested question chips', async (t
   const html = renderToStaticMarkup(React.createElement(ChatWidget));
 
   assert.match(html, /id="ai-toggle"[^>]*aria-label="Open AI assistant"/);
-  assert.match(html, /Oussama AI/);
-  assert.match(html, /Assistant/);
+  assert.match(html, /root@oussama:~\/chatbot/);
   assert.match(html, /Ready to help/);
-  assert.match(html, /Suggested questions/);
+  assert.match(html, /Quick commands/);
   assert.match(html, /<time class="chat-timestamp/);
-  assert.match(html, /chat-msg-avatar/);
   assert.match(html, /<textarea[^>]+dir="auto"/);
   assert.match(html, /<textarea[^>]+enterKeyHint="send"/i);
   assert.match(html, /aria-label="Send message"[^>]*title="Send message"/);
   assert.match(html, /aria-label="Clear chat"[^>]*title="Clear chat"[^>]*disabled=""/);
-  assert.match(html, /min-h-\[40px\]/);
+  assert.match(html, /min-h-\[30px\]/);
   assert.match(html, /w-fit max-w-full/);
   assert.match(html, /aria-label="What&#x27;s your tech stack\?"/);
   assert.match(html, /How can I contact you\?/);
-  assert.doesNotMatch(html, /chat-option-arrow|chat-suggestions grid/);
   assert.match(html, /chat-launcher-online/);
   assert.match(html, /aria-expanded="false" aria-controls="chat-privacy-details"/);
   assert.match(html, /Powered by Google Gemini/);

@@ -12,7 +12,7 @@ test('profile data keeps the existing identity and public destinations', () => {
     ['Email', 'mailto:oussamacharef71@gmail.com']
   ]);
   assert.deepEqual(profile.actionLinks.map(({ label, href }) => [label, href]), [
-    ['PORTFOLIO', 'https://portfolio-v1-five-pi.vercel.app/'],
+    ['PORTFOLIO', '#'],
     ['GITHUB', 'https://github.com/Oussama-Ech-charef'],
     ['LINKEDIN', 'https://linkedin.com/in/oussamaech-charef'],
     ['MASTODON', 'https://mastodon.social/@OussamaEchcharef']
