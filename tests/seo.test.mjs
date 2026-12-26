@@ -6,7 +6,7 @@ test('index includes canonical and social metadata', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html, /<title>Oussama Ech-charef \| Web Developer &amp; Software Developer<\/title>/);
   assert.match(html, /<meta name="description" content="[^"]*Tangier[^"]*"[\s]\/?>/);
-  assert.match(html, /<meta name="google-site-verification" content="NAZOgS-qmB1WCKDeZHkxc0b3sgE4Q-j2qQYiIWclHQo" \/>/);
+  assert.match(html, /<meta name="google-site-verification" content="0kTB8Urj8Hzpt2k8TVxHmCncFP_bRPnvZqJOrfmL4ck" \/>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/oussama-links\.vercel\.app\/" \/?>/);
   assert.match(html, /<meta property="og:type" content="website" \/?>/);
   assert.match(html, /<meta name="twitter:card" content="summary_large_image" \/?>/);
