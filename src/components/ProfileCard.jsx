@@ -100,7 +100,7 @@ export default function ProfileCard({ profile }) {
         </p>
 
         <div>
-          <h1 className="name m-0 font-heading text-[clamp(1.6rem,4.4vw,2.6rem)] font-bold leading-none">
+          <h1 className="name m-0 whitespace-nowrap font-heading text-[clamp(1.25rem,3vw,1.95rem)] font-bold leading-tight">
             {profile.name}
           </h1>
           <h2 className="role-tag m-0 mt-2 text-xs font-bold uppercase tracking-[0.18em]">
@@ -115,23 +115,6 @@ export default function ProfileCard({ profile }) {
           <div className="mt-1 min-h-[2.6em] text-xs leading-relaxed text-[var(--text-gray-300)] sm:text-[13px]" aria-label={profile.typingPhrases[0]}>
             <span>{typed}</span>
             <span className="type-cursor" aria-hidden="true" />
-          </div>
-        </div>
-
-        <div className="border-t border-[var(--border-subtle)] pt-3">
-          <p className="m-0 text-[11px] text-[var(--text-gray-500)]">
-            <span className="text-[var(--accent)]">root@oussama:~$</span> cat skills.txt
-          </p>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {profile.technologies.slice(0, 8).map((tech) => (
-              <span
-                key={tech}
-                className="border border-[var(--border-light)] bg-[var(--bg-card)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.06em] text-[var(--text-gray-300)]"
-                style={{ borderRadius: 'var(--radius)' }}
-              >
-                {tech}
-              </span>
-            ))}
           </div>
         </div>
       </div>

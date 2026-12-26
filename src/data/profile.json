@@ -2,7 +2,7 @@
   "name": "Oussama Ech-charef",
   "role": "Full-Stack Web Developer",
   "location": "Tangier, Morocco",
-  "avatarPath": "images/oussama_avatar.webp",
+  "avatarPath": "images/image.png",
   "typingPhrases": ["I build web and mobile apps with Laravel, React and Kotlin"],
   "education": "Studies at SoliCode: web development in year 1, currently mobile development in year 2.",
   "technologies": [
@@ -57,9 +57,9 @@
     {
       "id": "portfolio",
       "label": "PORTFOLIO",
-      "href": "https://portfolio-v1-five-pi.vercel.app/",
+      "href": "#",
       "icon": "portfolio",
-      "external": true
+      "external": false
     },
     {
       "id": "github",

@@ -33,9 +33,9 @@ export default function App() {
     <div className="glow-orb glow-orb--bottom" aria-hidden="true"/>
     <div id="cursor-dot" aria-hidden="true"/>
     <div id="cursor-ring" aria-hidden="true"/>
-    <main className="page-wrapper relative z-[1] flex min-h-screen items-center justify-center px-4 py-8 sm:px-6 sm:py-10">
-      <div className="content-container term-reveal w-full max-w-[1160px]">
-        <section ref={cardRef} id="tilt-card" className="glass-card relative px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+    <main className="page-wrapper relative z-[1] flex min-h-screen w-full items-center justify-center px-4 py-8 sm:px-6 sm:py-10">
+      <div className="content-container term-reveal mx-auto w-full max-w-[1200px]">
+        <section ref={cardRef} id="tilt-card" className="glass-card relative mx-auto w-full px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
           <div className="corner-tl" aria-hidden="true"/>
           <div className="corner-br" aria-hidden="true"/>
           <div className="term-window-bar">

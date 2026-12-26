@@ -74,13 +74,25 @@
 }
 
 /* Main terminal card (replaces old glass-card aesthetic) */
+.page-wrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .content-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
   opacity: 1;
   transform: none;
 }
 
 .glass-card {
   position: relative;
+  width: 100%;
+  margin-inline: auto;
   border-radius: var(--radius);
   border: 1px solid var(--border-red-dark);
   background: var(--glass-card-bg);
