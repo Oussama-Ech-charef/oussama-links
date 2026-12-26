@@ -4,10 +4,10 @@ import ChatMarkdown from './ChatMarkdown.jsx';
 import { restoreStoppedDraft } from '../utils/chatSession.mjs';
 
 const suggestions = [
-  "What's your tech stack?",
-  'Are you taking new projects?',
-  'How can I contact you?',
-  'What services do you offer?'
+  { label: './skills.sh', prompt: "What's your tech stack?" },
+  { label: './projects.sh', prompt: 'Are you taking new projects?' },
+  { label: './contact.sh', prompt: 'How can I contact you?' },
+  { label: './services.sh', prompt: 'What services do you offer?' }
 ];
 const COUNTER_THRESHOLD = 900;
 const MAX_TEXTAREA_HEIGHT = 120;
@@ -246,10 +246,10 @@ export default function ChatWidget({ initialOpen = false, onOpenChange } = {}) {
         aria-controls="chat-panel"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className={`relative flex h-[65px] w-[65px] items-center justify-center rounded-full border-0 bg-[var(--accent)] text-black shadow-[0_10px_30px_rgba(var(--accent-rgb),.4)] transition active:scale-95 active:brightness-95 ${open ? 'chat-launcher-open' : ''}`}
+        className={`relative flex h-[52px] w-[52px] items-center justify-center rounded-[2px] border border-[var(--accent)] bg-[var(--accent)] font-mono text-base font-bold text-white shadow-[0_10px_28px_rgba(var(--accent-rgb),.38)] transition hover:bg-[var(--accent-hover)] active:scale-95 ${open ? 'chat-launcher-open' : ''}`}
       >
-        <RobotIcon className="h-[30px] w-[30px]"/>
-        {!open && !failed && <span aria-hidden="true" className="chat-launcher-online absolute right-[2px] top-[2px] h-3 w-3 rounded-full border-2 border-[var(--bg)] bg-green-500" />}
+        <span aria-hidden="true">&gt;_</span>
+        {!open && !failed && <span aria-hidden="true" className="chat-launcher-online absolute -right-[3px] -top-[3px] h-2.5 w-2.5 rounded-full border-2 border-[var(--bg)] bg-[#22c55e]" />}
       </button>
 
       <section
@@ -259,49 +259,43 @@ export default function ChatWidget({ initialOpen = false, onOpenChange } = {}) {
         aria-hidden={!open}
         data-input-focused={inputFocused ? 'true' : 'false'}
         data-short-viewport={shortViewport ? 'true' : 'false'}
-        className={`chat-panel absolute bottom-[85px] right-0 flex min-h-0 flex-col gap-2 overflow-hidden rounded-3xl border border-[var(--glass-border)] bg-[var(--panel-bg)] p-3 opacity-0 shadow-[0_20px_40px_rgba(0,0,0,.4)] backdrop-blur-[25px] ${open ? 'active translate-y-0' : 'pointer-events-none translate-y-5'}`}
+        className={`chat-panel absolute bottom-[68px] right-0 flex min-h-0 flex-col gap-0 overflow-hidden rounded-[2px] border border-[var(--border-light)] bg-[#120c0c] p-0 opacity-0 shadow-[0_24px_60px_rgba(0,0,0,.7)] ${open ? 'active translate-y-0' : 'pointer-events-none translate-y-4'}`}
       >
-        <div className="chat-header flex shrink-0 items-center gap-2.5 border-b border-[var(--glass-border)] pb-2.5">
-          <span className="chat-agent-mark relative grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[var(--glass-border)] bg-[var(--chat-msg-bg)] text-[var(--accent)]" role="img" aria-label={failed ? 'Chat assistant unavailable' : 'Chat assistant online'}>
-            <RobotIcon className="h-5 w-5"/>
-            <span className={`chat-agent-dot absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[var(--panel-bg)] ${failed ? 'bg-amber-500' : 'bg-green-500'}`}/>
-          </span>
+        <div className="chat-header flex shrink-0 items-center gap-2.5 border-b border-[var(--border-subtle)] bg-[#150e0e] px-3 py-2.5">
+          <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#d41111]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#f59e0b]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#22c55e]" />
+          </div>
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-1.5">
-              <h2 id="chat-title" className="chat-title m-0 truncate text-[13px] font-bold tracking-[.02em]">Oussama AI</h2>
-              <span className="chat-badge shrink-0 rounded-full border border-[rgba(var(--accent-rgb),.28)] bg-[rgba(var(--accent-rgb),.1)] px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wide">Assistant</span>
-            </div>
-            <p className={`m-0 mt-0.5 text-[11px] leading-none ${failed ? 'text-[var(--chat-error-muted)]' : 'text-[var(--chat-muted)]'}`}>{headerStatus}</p>
+            <h2 id="chat-title" className="chat-title m-0 truncate font-mono text-[11px] font-bold tracking-[0.04em] text-white">root@oussama:~/chatbot</h2>
+            <p className={`m-0 mt-0.5 flex items-center gap-1.5 font-mono text-[10px] leading-none uppercase ${failed ? 'text-[#f59e0b]' : 'text-[#22c55e]'}`}>
+              <span className={`inline-block h-1.5 w-1.5 rounded-full ${failed ? 'bg-[#f59e0b]' : 'bg-[#22c55e]'}`} aria-hidden="true" />
+              {headerStatus}
+            </p>
           </div>
           <button
-            className="chat-clear flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--glass-border)] bg-[var(--btn-bg)] text-[var(--text)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 active:bg-[rgba(var(--accent-rgb),.14)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[var(--glass-border)] disabled:hover:text-[var(--text)] disabled:active:scale-100"
+            className="chat-clear flex h-7 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-light)] bg-transparent px-2 font-mono text-[10px] font-bold uppercase text-[#d1d5db] transition hover:border-[#d41111] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
             type="button"
             aria-label="Clear chat"
             title="Clear chat"
             onClick={handleClearClick}
             disabled={nothingToClear}
           >
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-[17px] w-[17px]">
-              <path d="M3 6h18"/>
-              <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/>
-              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
-              <path d="M10 11v6M14 11v6"/>
-            </svg>
+            CLR
           </button>
           <button
-            className="chat-close flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--glass-border)] bg-[var(--btn-bg)] text-[var(--text)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 active:bg-[rgba(var(--accent-rgb),.14)]"
+            className="chat-close flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] border border-[var(--border-light)] bg-transparent font-mono text-[10px] font-bold text-[#d1d5db] transition hover:border-[#d41111] hover:text-white"
             type="button"
             aria-label="Close chat"
             title="Close chat"
             onClick={() => { setConfirmClear(false); setOpen(false); toggleRef.current?.focus(); }}
           >
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="h-[17px] w-[17px]">
-              <path d="m6 6 12 12M18 6 6 18"/>
-            </svg>
+            X
           </button>
         </div>
 
-        <div ref={messagesRef} onScroll={handleMessagesScroll} className="chat-messages flex min-h-0 min-w-0 flex-1 flex-col items-stretch gap-3 overflow-x-hidden overflow-y-auto overscroll-contain px-1 py-1" role="log" aria-live="polite" aria-relevant="additions text" aria-busy={pending}>
+        <div ref={messagesRef} onScroll={handleMessagesScroll} className="chat-messages flex min-h-0 min-w-0 flex-1 flex-col items-stretch gap-3 overflow-x-hidden overflow-y-auto overscroll-contain bg-[#0a0505] px-3 py-3 font-mono" role="log" aria-live="polite" aria-relevant="additions text" aria-busy={pending}>
           {messages.map((message, index) => {
             const isUser = message.role === 'user';
             const isLast = index === messages.length - 1;
@@ -349,21 +343,18 @@ export default function ChatWidget({ initialOpen = false, onOpenChange } = {}) {
 
           {messages.length <= 1 && (
             <div className="chat-suggestions-wrap flex flex-col gap-2 pt-1" aria-label="Suggested questions">
-              <span className="chat-suggestions-label px-0.5 text-[.68rem] font-semibold uppercase tracking-[.06em]">Suggested questions</span>
-              <div className="chat-suggestions flex flex-col items-start gap-2">
+              <span className="chat-suggestions-label px-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[#6b7280]">Quick commands</span>
+              <div className="chat-suggestions flex flex-row flex-wrap items-start gap-1.5">
                 {suggestions.map((suggestion) => (
                   <button
-                    key={suggestion}
+                    key={suggestion.label}
                     type="button"
                     disabled={pending}
-                    aria-label={suggestion}
-                    className="user-option flex min-h-[40px] w-fit max-w-full shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-[rgba(var(--accent-rgb),.2)] bg-[rgba(var(--accent-rgb),.07)] px-3 py-2 text-left text-[13px] leading-snug text-[var(--text)] transition active:scale-[0.99] active:bg-[rgba(var(--accent-rgb),.2)] focus-visible:border-[var(--accent)] disabled:cursor-wait disabled:opacity-50"
-                    onClick={(event) => submit(event, suggestion)}
+                    aria-label={suggestion.prompt}
+                    className="user-option flex min-h-[30px] w-fit max-w-full shrink-0 cursor-pointer items-center gap-1.5 rounded-[2px] border border-[rgba(255,255,255,.15)] bg-[#150e0e] px-2.5 py-1 text-left font-mono text-[11px] font-bold text-[#d1d5db] transition hover:border-[#d41111] hover:bg-[rgba(212,17,17,.12)] hover:text-white disabled:cursor-wait disabled:opacity-50"
+                    onClick={(event) => submit(event, suggestion.prompt)}
                   >
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="chat-option-icon h-3.5 w-3.5 shrink-0 text-[var(--accent)]">
-                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                    </svg>
-                    <span className="min-w-0">{suggestion}</span>
+                    <span>{suggestion.label}</span>
                   </button>
                 ))}
               </div>
@@ -380,7 +371,7 @@ export default function ChatWidget({ initialOpen = false, onOpenChange } = {}) {
           )}
         </div>
 
-        <div className="chat-footer flex shrink-0 flex-col gap-2 border-t border-[var(--glass-border)] pt-2">
+        <div className="chat-footer flex shrink-0 flex-col gap-2 border-t border-[var(--border-subtle)] bg-[#120c0c] px-3 py-2.5">
         <form className="chat-form shrink-0" onSubmit={(event) => submit(event)}>
           <label htmlFor="chat-input" className="visually-hidden">Your message</label>
           <div className="flex items-end gap-2">

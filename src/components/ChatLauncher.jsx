@@ -50,7 +50,7 @@ export default function ChatLauncher({ onOpenChange }) {
           role="status"
           className="pointer-events-none absolute bottom-[76px] right-0 whitespace-nowrap rounded-xl border border-[var(--glass-border)] bg-[var(--panel-bg)] px-3 py-1.5 text-xs font-medium text-[var(--text)] shadow-lg backdrop-blur-md motion-safe:animate-[msgSlide_.3s_ease-out]"
         >
-          Ask my AI assistant
+          Ask via terminal
         </div>
       )}
       <button
@@ -65,17 +65,10 @@ export default function ChatLauncher({ onOpenChange }) {
           markTooltipSeen();
           setActivated(true);
         }}
-        className="relative flex h-[65px] w-[65px] items-center justify-center rounded-full border-0 bg-[var(--accent)] text-black shadow-[0_10px_30px_rgba(var(--accent-rgb),.4)] transition active:scale-95 active:brightness-95"
+        className="relative flex h-[52px] w-[52px] items-center justify-center rounded-[2px] border border-[var(--accent)] bg-[var(--accent)] font-mono text-base font-bold text-white shadow-[0_10px_28px_rgba(var(--accent-rgb),.38)] transition hover:bg-[var(--accent-hover)] active:scale-95"
       >
-        <span aria-hidden="true" className="chat-launcher-online absolute right-[2px] top-[2px] h-3 w-3 rounded-full border-2 border-[var(--bg)] bg-green-500" />
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-[30px] w-[30px]">
-          <path d="M12 3v2"/>
-          <path d="M8 5h8a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/>
-          <path d="M8 22v-3m8 3v-3M4 11H2v4h2m16-4h2v4h-2"/>
-          <circle cx="9" cy="11" r="1" fill="currentColor" stroke="none"/>
-          <circle cx="15" cy="11" r="1" fill="currentColor" stroke="none"/>
-          <path d="M9 15h6"/>
-        </svg>
+        <span aria-hidden="true" className="chat-launcher-online absolute -right-[3px] -top-[3px] h-2.5 w-2.5 rounded-full border-2 border-[var(--bg)] bg-[#22c55e]" />
+        <span aria-hidden="true">&gt;_</span>
       </button>
     </div>
   );
