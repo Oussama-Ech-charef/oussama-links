@@ -2,7 +2,7 @@
 
 A responsive, Linux terminal-inspired personal portfolio and bio-link website for **Oussama Ech-Charef**, built with **React 19**, **Tailwind CSS v4**, and **Vite 8**, featuring an integrated **Google Gemini** AI chatbot styled as a native Linux terminal (`root@oussama:~/chatbot`).
 
-- **Live Site:** [https://links-sh.vercel.app/](https://links-sh.vercel.app/)
+- **Live Site:** [https://oussama-links.vercel.app/](https://oussama-links.vercel.app/)
 - **Design System:** Linux Terminal Edition — `#0f0f0f` / `#0a0505` / `#d41111` / `Space Grotesk` & `JetBrains Mono` / `2px` sharp radius
 
 ---
@@ -89,7 +89,7 @@ src/
 ## Author
 
 **Oussama Ech-Charef** — Full-Stack Web Developer (Tangier, Morocco)  
-- Website: [https://links-sh.vercel.app/](https://links-sh.vercel.app/)
+- Website: [https://oussama-links.vercel.app/](https://oussama-links.vercel.app/)
 - GitHub: [@Oussama-Ech-charef](https://github.com/Oussama-Ech-charef)
 - LinkedIn: [oussamaech-charef](https://linkedin.com/in/oussamaech-charef)
 - X: [@oussamaEcharef](https://x.com/oussamaEcharef)
