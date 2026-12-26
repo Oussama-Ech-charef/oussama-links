@@ -301,28 +301,30 @@ export default function ChatWidget({ initialOpen = false, onOpenChange } = {}) {
             const isLast = index === messages.length - 1;
             const timeLabel = formatTimestamp(message.createdAt);
             return (
-              <div ref={isLast ? lastMessageRef : undefined} key={`${index}-${message.role}`} className={`flex flex-col gap-1 ${isUser ? 'items-end' : 'items-start'}`}>
-                <div className={`flex items-start gap-2 ${isUser ? 'max-w-[80%] justify-end' : 'max-w-[90%] justify-start'}`}>
-                  {!isUser && (
-                    <span className="chat-msg-avatar mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-[var(--glass-border)] bg-[var(--chat-msg-bg)] text-[var(--accent)]" aria-hidden="true">
-                      <RobotIcon className="h-3.5 w-3.5"/>
+              <div ref={isLast ? lastMessageRef : undefined} key={`${index}-${message.role}`} className="flex w-full flex-col gap-1 items-start">
+                <div
+                  dir="auto"
+                  className={`chat-msg w-full min-w-0 animate-[msgSlide_.3s_ease-out] rounded-[2px] px-2.5 py-2 font-mono text-[12px] leading-[1.55] ${
+                    isUser
+                      ? 'user-msg whitespace-pre-wrap border-l-2 border-[#d41111] bg-[rgba(212,17,17,.08)] text-white'
+                      : 'ai-msg border-l-2 border-[rgba(255,255,255,.18)] bg-[rgba(255,255,255,.03)] text-[#d1d5db]'
+                  }`}
+                >
+                  <div className="mb-1 flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.06em]">
+                    <span className={isUser ? 'font-bold text-[#dc2626]' : 'font-bold text-[#22c55e]'}>
+                      {isUser ? 'root@oussama:~$' : '[AI] OUTPUT'}
                     </span>
-                  )}
-                  <div
-                    dir="auto"
-                    className={`chat-msg min-w-0 animate-[msgSlide_.4s_ease-out] rounded-[18px] px-3 py-2.5 text-[13px] leading-[1.5] ${isUser ? 'user-msg whitespace-pre-wrap' : 'ai-msg flex-1'}`}
-                  >
-                    {isUser ? message.content : <ChatMarkdown source={message.content}/>}
-                    {message.truncated && (
-                      <p className="mt-1.5 mb-0 text-[11px] italic opacity-65">Reply was cut off</p>
+                    {timeLabel && (
+                      <time className="chat-timestamp text-[10px] leading-none text-[#6b7280]">
+                        {timeLabel}
+                      </time>
                     )}
                   </div>
+                  {isUser ? message.content : <ChatMarkdown source={message.content}/>}
+                  {message.truncated && (
+                    <p className="mt-1.5 mb-0 text-[10px] italic text-[#9ca3af]">// reply truncated</p>
+                  )}
                 </div>
-                {timeLabel && (
-                  <time className={`chat-timestamp text-[11px] leading-none ${isUser ? 'pr-1' : 'pl-8'}`}>
-                    {timeLabel}
-                  </time>
-                )}
               </div>
             );
           })}
