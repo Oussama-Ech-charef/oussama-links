@@ -134,8 +134,10 @@ a {
   box-shadow: 0 10px 30px rgba(var(--accent-rgb), 0.35);
 }
 
-#ai-toggle:hover {
-  background: var(--accent-hover);
+@media (hover: hover) and (pointer: fine) {
+  #ai-toggle:hover {
+    background: var(--accent-hover);
+  }
 }
 
 .chat-panel {
@@ -289,16 +291,22 @@ a {
   min-width: 0;
   text-align: start;
   overflow-wrap: anywhere;
+  color: #e5e7eb;
 }
 
 .chat-markdown p {
   margin: 0;
   overflow-wrap: anywhere;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .chat-markdown p + p {
-  margin-block-start: 6px;
+  margin-block-start: 8px;
+}
+
+.chat-markdown strong {
+  color: #f59e0b;
+  font-weight: 700;
 }
 
 .chat-markdown h1,
@@ -307,28 +315,49 @@ a {
 .chat-markdown h4,
 .chat-markdown h5,
 .chat-markdown h6 {
-  margin: 0.55em 0 0.25em;
-  font-size: 1.05em;
+  margin: 0.7em 0 0.35em;
+  font-size: 1.02em;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.35;
+  color: #22c55e;
   text-align: start;
 }
 
-.chat-markdown ul { list-style-type: disc; }
-.chat-markdown ol { list-style-type: decimal; }
+.chat-markdown ul {
+  list-style-type: disc;
+}
+
+.chat-markdown ol {
+  list-style-type: decimal;
+}
+
 .chat-markdown ul,
 .chat-markdown ol {
-  margin: 0.45em 0;
+  margin: 0.6em 0;
   padding-inline-start: 1.35em;
-  list-style-position: inside;
+  list-style-position: outside;
   text-align: start;
+}
+
+.chat-markdown li {
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  color: #d1d5db;
+}
+
+.chat-markdown li::marker {
+  color: #d41111;
+}
+
+.chat-markdown li + li {
+  margin-block-start: 0.42em;
 }
 
 .chat-markdown blockquote {
-  margin: 0.4em 0;
+  margin: 0.5em 0;
   border-inline-start: 2px solid var(--accent);
   padding-inline-start: 0.75em;
-  opacity: 0.85;
+  color: #9ca3af;
 }
 
 .chat-markdown table {
@@ -341,7 +370,7 @@ a {
 .chat-markdown th,
 .chat-markdown td {
   border: 1px solid var(--border-subtle);
-  padding: 0.3em 0.5em;
+  padding: 0.35em 0.55em;
 }
 
 .chat-markdown pre {
@@ -351,10 +380,12 @@ a {
   overflow-wrap: anywhere;
   word-break: break-word;
   border-radius: var(--radius);
+  border: 1px solid var(--border-subtle);
   background: var(--bg-overlay);
   padding: 0.65em;
   text-align: left;
   direction: ltr;
+  color: #60a5fa;
 }
 
 .chat-markdown code {
@@ -362,12 +393,14 @@ a {
   unicode-bidi: isolate;
   font-family: var(--font-mono);
   font-size: 0.9em;
+  color: #60a5fa;
 }
 
 .chat-markdown :not(pre) > code {
   border-radius: var(--radius);
-  background: var(--chat-msg-bg);
-  padding: 0.08em 0.25em;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  background: rgba(59, 130, 246, 0.08);
+  padding: 0.08em 0.3em;
 }
 
 .chat-msg a {

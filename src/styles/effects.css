@@ -274,11 +274,19 @@
   transition: border-color 0.2s var(--transition), background-color 0.2s var(--transition), color 0.2s var(--transition), box-shadow 0.2s var(--transition);
 }
 
-.magnetic-btn:hover {
+.magnetic-btn:active {
   border-color: var(--accent);
   background: var(--accent-dim);
   color: var(--text-white);
-  box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.18);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .magnetic-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+    color: var(--text-white);
+    box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.18);
+  }
 }
 
 .magnetic-btn svg {
@@ -307,10 +315,18 @@
   transition: border-color 0.2s var(--transition), background-color 0.2s var(--transition), color 0.2s var(--transition);
 }
 
-.orb:hover {
+.orb:active {
   border-color: var(--accent);
   background: var(--accent-dim);
   color: var(--text-white);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .orb:hover {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+    color: var(--text-white);
+  }
 }
 
 .orb svg {

@@ -100,7 +100,7 @@ export default function ProfileCard({ profile }) {
         </p>
 
         <div>
-          <h1 className="name m-0 whitespace-nowrap font-heading text-[clamp(1.25rem,3vw,1.95rem)] font-bold leading-tight">
+          <h1 className="name m-0 whitespace-nowrap font-heading text-[clamp(1.05rem,5.2vw,1.95rem)] font-bold leading-tight">
             {profile.name}
           </h1>
           <h2 className="role-tag m-0 mt-2 text-xs font-bold uppercase tracking-[0.18em]">

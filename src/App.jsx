@@ -1,16 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { profile } from './data/profile.mjs';
-import ThemeToggle from './components/ThemeToggle.jsx';
-import ParticleBackground from './components/ParticleBackground.jsx';
 import ProfileCard from './components/ProfileCard.jsx';
 import SocialLinks from './components/SocialLinks.jsx';
 import ActionLinks from './components/ActionLinks.jsx';
 import ChatLauncher from './components/ChatLauncher.jsx';
-import useTheme from './hooks/useTheme.js';
 import useMotionEffects from './hooks/useMotionEffects.js';
 
 export default function App() {
-  const { theme, toggleTheme } = useTheme();
   const [chatOpen, setChatOpen] = useState(false);
   const cardRef = useRef(null);
   useMotionEffects(cardRef);

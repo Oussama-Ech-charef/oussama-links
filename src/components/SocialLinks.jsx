@@ -16,7 +16,7 @@ export default function SocialLinks({ links }) {
             rel={link.external ? 'noopener noreferrer' : undefined}
             className={`orb magnetic social-${link.id} flex h-11 items-center justify-center gap-2 px-3 font-mono text-[11px] font-bold uppercase tracking-[0.06em] no-underline`}
           >
-            <SiteIcon name={link.icon} className="h-4 w-4 shrink-0" />
+            <SiteIcon name={link.icon} className="h-4 w-4 shrink-0 text-[var(--accent)]" />
             <span className="hidden sm:inline">{link.label}</span>
           </a>
         ))}
