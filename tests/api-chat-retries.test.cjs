@@ -112,6 +112,8 @@ test('sends multilingual and Markdown guidance while preserving server-side Gemi
   assert.match(instruction, /Do not default to English/i);
   assert.match(instruction, /valid Markdown/i);
   assert.match(instruction, /conversational context/i);
+  assert.match(instruction, /Studied and used technologies:/i);
+  assert.match(instruction, /Currently learning: Laravel, Tailwind CSS, Alpine\.js, Kotlin, Android\./);
 });
 
 test('returns a friendly busy response after three 503 attempts', async (t) => {

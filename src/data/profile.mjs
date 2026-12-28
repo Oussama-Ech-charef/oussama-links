@@ -8,6 +8,7 @@ export const profile = {
   typingPhrases: profileData.typingPhrases,
   education: profileData.education,
   technologies: profileData.technologies,
+  learningTechnologies: profileData.learningTechnologies,
   services: profileData.services,
   socialLinks: profileData.socialLinks,
   actionLinks: profileData.actionLinks
