@@ -96,5 +96,5 @@ test('real chat hook Stop aborts fetch without submitting again, restores draft,
   await act(async () => document.querySelector('#chat-send').click());
   assert.equal(requests.length, 2);
   assert.equal(document.querySelector('.chat-messages').getAttribute('aria-busy'), 'false');
-  assert.equal(Array.from(document.querySelectorAll('.ai-msg')).at(-1).textContent, 'Fresh reply');
+  assert.equal(Array.from(document.querySelectorAll('.chat-markdown')).at(-1).textContent, 'Fresh reply');
 });
