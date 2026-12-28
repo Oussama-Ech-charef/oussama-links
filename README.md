@@ -88,7 +88,7 @@ src/
 
 ## Author
 
-**Oussama Ech-Charef** — Full-Stack Web Developer (Tangier, Morocco)  
+**Oussama Ech-Charef** — Full-Stack Web & Mobile Developer (Tangier, Morocco)  
 - Website: [https://oussama-links.vercel.app/](https://oussama-links.vercel.app/)
 - GitHub: [@Oussama-Ech-charef](https://github.com/Oussama-Ech-charef)
 - LinkedIn: [oussamaech-charef](https://linkedin.com/in/oussamaech-charef)

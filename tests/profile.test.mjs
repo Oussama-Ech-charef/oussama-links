@@ -4,7 +4,7 @@ import { profile } from '../src/data/profile.mjs';
 
 test('profile data keeps the existing identity and public destinations', () => {
   assert.equal(profile.name, 'Oussama Ech-charef');
-  assert.equal(profile.role, 'Full-Stack Web Developer');
+  assert.equal(profile.role, 'Full-Stack Web & Mobile Developer');
   assert.equal(profile.location, 'Tangier, Morocco');
   assert.deepEqual(profile.socialLinks.map(({ label, href }) => [label, href]), [
     ['WhatsApp', 'https://wa.me/212678831471'],

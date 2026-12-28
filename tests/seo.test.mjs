@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 
 test('index includes canonical and social metadata', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /<title>Oussama Ech-charef \| Web Developer &amp; Software Developer<\/title>/);
+  assert.match(html, /<title>Oussama Ech-charef \| Full-Stack Web &amp; Mobile Developer<\/title>/);
   assert.match(html, /<meta name="description" content="[^"]*Tangier[^"]*"[\s]\/?>/);
   assert.match(html, /<meta name="google-site-verification" content="0kTB8Urj8Hzpt2k8TVxHmCncFP_bRPnvZqJOrfmL4ck" \/>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/oussama-links\.vercel\.app\/" \/?>/);
@@ -15,7 +15,7 @@ test('index includes canonical and social metadata', async () => {
   const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(jsonLd);
   const schema = JSON.parse(jsonLd[1]);
-  assert.equal(schema['@graph'][1].name, 'Oussama Ech-charef | Web Developer & Software Developer');
+  assert.equal(schema['@graph'][1].name, 'Oussama Ech-charef | Full-Stack Web & Mobile Developer');
   assert.match(html, /<noscript>/);
 });
 
